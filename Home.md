@@ -1,1 +1,146 @@
-Welcome to the ats-showcase wiki!
+# Documentation Index
+
+Welcome to ATS Showcase documentation. Start with the quick-start guide or explore phase-specific details below.
+
+## Getting Started
+
+👉 **[.github/copilot-instructions.md](https://github.com/pluto-atom-4/ats-showcase/blob/main/.github/copilot-instructions.md)** - Quick start (5 min read)
+
+If you hit issues: **[docs/COMPATIBILITY.md](Reference-Compatibility)** - Troubleshooting & version matrix
+
+## Pipeline Overview
+
+ATS Showcase follows a 6-phase pipeline for job assessment:
+
+```
+CRAWL (Playwright)
+  ↓
+PREPROCESS (spaCy, tiktoken)
+  ↓
+VERIFY (Interactive CLI)
+  ↓
+ASSESS (Claude API)
+  ↓
+STORE / RETRIEVE / EXPORT (SQLite)
+```
+
+## Phase Documentation
+
+| Phase | Document | Status | Description |
+|-------|----------|--------|-------------|
+| **1. CRAWL** 🌐 | [docs/CRAWL.md](Phase-Crawl) | ✅ Done | Playwright multi-site crawling, CSS selector maintenance |
+| **2. PREPROCESS** 🔄 | [docs/PREPROCESS.md](Phase-Preprocess) | ✅ Done | MarkItDown/BeautifulSoup HTML cleaning, NLP preprocessing, semantic chunking, token counting |
+| **3. VERIFY** 👀 | [docs/VERIFY.md](Phase-Verify) | ✅ Done | Interactive CLI verification, user confirmation, cost transparency |
+| **4. ASSESS** 🤖 | [docs/ASSESS.md](Phase-Assess) | ✅ Done | Claude API integration, prompts, cost optimization, error handling |
+| **5. STORAGE** 💾 | [docs/STORAGE.md](Phase-Storage) | ✅ Done | SQLite schema, queries, export, data purge |
+| **6. CLI** 📝 | [docs/CLI.md](Reference-CLI) | ✅ Done | Command structure, Typer framework, error handling, full workflow |
+
+## Technical References
+
+- **[docs/ARCHITECTURE.md](Reference-Architecture)** - System architecture & data flow
+- **[docs/CONVENTIONS.md](Reference-Conventions)** - Code style, testing strategy
+- **[docs/COMPATIBILITY.md](Reference-Compatibility)** - Python module compatibility, known issues, environment setup
+
+## Directory Map
+
+```
+ats-showcase/
+├── .github/
+│   ├── copilot-instructions.md      ⭐ START HERE (5-min quick start)
+│   └── COMPATIBILITY.md              (troubleshooting, versions)
+│
+├── docs/                            📚 DETAILED DOCS
+│   ├── README.md                    (this file - navigation)
+│   ├── ARCHITECTURE.md              (system overview & data flow)
+│   ├── CLI.md                       (command reference, Typer design)
+│   ├── CRAWL.md                     (Playwright, CSS selectors, multi-site)
+│   ├── PREPROCESS.md               (NLP, chunking, token counting)
+│   ├── VERIFY.md                    (user verification workflow)
+│   ├── ASSESS.md                    (LLM integration & prompts)
+│   ├── STORAGE.md                  (SQLite schema, queries, export)
+│   └── CONVENTIONS.md               (code style, testing)
+│
+├── src/                             💻 IMPLEMENTATION
+│   ├── cli.py                       (see: docs/CLI.md)
+│   ├── browser/                     (see: docs/CRAWL.md)
+│   ├── tokenization/                (see: docs/PREPROCESS.md)
+│   ├── verification/                (see: docs/VERIFY.md)
+│   ├── llm/                         (see: docs/ASSESS.md)
+│   └── storage/                     (see: docs/STORAGE.md)
+│
+├── config/
+│   └── companies.json               (company URLs + CSS selectors)
+│
+└── data/
+    ├── cv.json                      (user CV input)
+    ├── extracted_jobs/              (pending review)
+    ├── ats_playground.db            (SQLite database)
+    └── assessments/                 (markdown exports)
+```
+
+## How to Use This Documentation
+
+### I'm new, where do I start?
+1. Read `.github/copilot-instructions.md` (quick overview)
+2. Run setup: `uv sync`, `uv run python -m spacy download en_core_web_md`
+3. Pick a phase to learn: [docs/CRAWL.md](Phase-Crawl), [docs/PREPROCESS.md](Phase-Preprocess), etc.
+
+### I want to understand the architecture
+- Read [docs/ARCHITECTURE.md](Reference-Architecture) for data flow overview
+- Then dive into phase-specific docs (CRAWL.md, ASSESS.md, etc.)
+
+### I'm debugging an issue
+1. Check `docs/COMPATIBILITY.md` for known issues
+2. Check relevant phase doc (e.g., CRAWL.md if Playwright issue)
+3. Run tests: `uv run pytest tests/ -v`
+4. Check logs: `tail -f logs/app.log`
+
+### I want to add a new feature
+1. Check which phase it affects (or add new doc if cross-cutting)
+2. Update relevant phase doc (CRAWL.md, ASSESS.md, etc.)
+3. Update [docs/CONVENTIONS.md](Reference-Conventions) if changing code style
+4. Add tests in `tests/`
+5. Update `.github/copilot-instructions.md` if new top-level command
+
+### I'm deploying to production
+- Follow checklist in each phase doc
+- Review `docs/COMPATIBILITY.md` for environment setup and CI notes
+
+## Quick Links
+
+| Task | Link |
+|------|------|
+| Install & run | [.github/copilot-instructions.md](https://github.com/pluto-atom-4/ats-showcase/blob/main/.github/copilot-instructions.md) |
+| Add new company | [docs/CRAWL.md](Phase-Crawl#add-new-company) |
+| Customize LLM | [docs/ASSESS.md](Phase-Assess) |
+| Query results | [docs/STORAGE.md](Phase-Storage#querying-patterns) |
+| Fix Playwright issue | [docs/COMPATIBILITY.md](Reference-Compatibility#5-playwright--browser-installation) |
+| Upgrade Python | [docs/COMPATIBILITY.md](Reference-Compatibility#version-upgrade-paths) |
+
+## Performance & Costs
+
+- **Token cost**: 80-90% reduction vs raw HTML → LLM
+- **Speed**: Crawl (100 jobs/min) → Assess (2-5 jobs/min)
+- **LLM cost**: depends on model and token count; see `src/config/models.py` for current rates
+
+See [docs/PREPROCESS.md](Phase-Preprocess#3-token-counting--cost-optimization) for detailed breakdown.
+
+## Contributing & Feedback
+
+- Documentation issues: Update relevant doc in `docs/` or `.github/`
+- Code issues: Open issue with stack trace
+- Feature requests: Describe use case + which phase it affects
+
+## Questions?
+
+1. **How do I...?** → Check relevant phase doc (or search docs/)
+2. **Why does...?** → Check [docs/ARCHITECTURE.md](Reference-Architecture)
+3. **Getting error...?** → Check [docs/COMPATIBILITY.md](Reference-Compatibility)
+4. **Best practice for...?** → Check [docs/CONVENTIONS.md](Reference-Conventions)
+
+---
+
+**Last updated**: 2026-05-18
+**Version**: 2.4
+**Status**: Active & Maintained
+**Completed**: All 8 docs ✅ (CRAWL, PREPROCESS, VERIFY, ASSESS, STORAGE, CLI, ARCHITECTURE, CONVENTIONS) — **165 KB total**
