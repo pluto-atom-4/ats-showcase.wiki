@@ -25,3 +25,16 @@
 **Guide**
 
 - [Parsing Job Postings](Guide-Parsing-Job-Postings)
+
+**Dev notes**
+
+- [AI Config Maintenance](Dev-AI-Config-Maintenance)
+- [Preprocess Detail](Dev-Preprocess-Detail)
+- [Preprocessor LLM Research](Dev-Preprocessor-LLM-Research)
+- [POC Hyphen Compound](Dev-POC-Hyphen-Compound)
+- [POC Extraction Accuracy](Dev-POC-Extraction-Accuracy)
+- [POC Labeled JD Eval](Dev-POC-Labeled-JD-Eval)
+- [POC Integration Recommendation](Dev-POC-Integration-Recommendation)
+- [POC Pattern Gap Analysis](Dev-POC-Pattern-Gap-Analysis)
+- [POC Performance Benchmark Plan](Dev-POC-Performance-Benchmark-Plan)
+- [POC Test Coverage](Dev-POC-Test-Coverage)
